@@ -1,1 +1,51 @@
+<img align="right" src="src/main/resources/icon.png" width="64" alt="Snowball plugin icon">
+
 # Snowball
+
+Snowball turns Minecraft snowball fights into something you can build with. Roll snow into larger cubes, carry and throw them, or stack and decorate them to make snowmen.
+
+[Русский README](README.ru.md) · [Changelog](CHANGELOG.md)
+
+## Installation and compatibility
+
+| Minecraft Java Edition | Java | Tested Paper build | Download |
+| --- | --- | --- | --- |
+| 26.2 | 25 | 135 | [Snowball 1.1.0](dist/Snowball-1.1.0-Paper-26.2.jar) |
+
+Put the JAR in the server's `plugins/` folder and start Paper. Snowball is server-side: players don't need a client mod or resource pack. [SHA-256 checksum](dist/SHA256SUMS.txt).
+
+**Upgrading from SnowRoller?** Stop the server and replace the old JAR. Keep `plugins/SnowRoller/`: Snowball copies its settings on first start if `plugins/Snowball/config.yml` doesn't already exist, without changing the original file.
+
+## How to play
+
+| Action | What happens |
+| --- | --- |
+| Throw a regular snowball | A small snow cube flies through the air and knocks back a player on hit. |
+| Right-click a snow layer with a snowball | Place a snow cube on the ground. Walk into it to roll it, including diagonally. It collects layers and grows; wider cubes can gather snow from two adjacent blocks at a time. |
+| Right-click a cube, then right-click the ground | Pick the cube up overhead and put it back down. Players can handle each other's cubes. |
+| Left-click while carrying a cube | Throw it. Larger cubes knock back harder and slow targets more. By default, a hit deals half a heart before armor and applies slowness for three seconds. |
+| Right-click another cube while carrying one | Stack the carried cube on top. Only the top cube can be picked up. |
+| Right-click with a carrot, a stick, or blackstone | Place a decoration where you click. Sticks keep the tilt from your look angle. Decorations move with the cube and do not drop when it shatters. |
+
+Successful right-click actions also play the vanilla hand swing. Punches and non-snowball projectiles can shatter resting cubes; a snowball that hits a resting cube breaks without destroying it. Large cubes can leave a patch of snow that's deepest at the center. Thrown cubes shatter in water, lava, and bubble columns, and are removed below the world's lower bound.
+
+## Server settings
+
+Paper creates `plugins/Snowball/config.yml` on first launch. See the [default config](src/main/resources/config.yml) for switches, growth, stack and decoration limits, damage, knockback, duration, and snow coverage. The default stack limit is three cubes.
+
+- `/snowball reload` rereads the config and clears active cubes. `/snowroller reload` still works as an alias.
+- `snowroller.use` is enabled for players by default. `snowroller.reload` is granted to operators by default; the permission names were kept for upgrades.
+- The plugin limits the number of active and in-flight cubes and budgets snow coverage and effects per tick. Player impacts respect the world's PvP setting by default. Test compatibility with your server's protection plugins before enabling terrain changes.
+- Cubes and decorations are temporary. They do not survive chunk unloads or server restarts.
+
+## Build from source
+
+Use JDK 25 and a bootstrapped Paper 26.2 build 135 directory. The plugin uses Paper's native collision code for projectiles.
+
+```sh
+gradle -PpaperDir=/path/to/paper build
+```
+
+See [the verification notes](QA/TESTED-1.1.0.md) and [the local build script](compile-local.sh).
+
+By **rolano (_OLINT_)**. [All Rights Reserved](LICENSE).

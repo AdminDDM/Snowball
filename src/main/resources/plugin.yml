@@ -1,0 +1,17 @@
+name: Snowball
+version: '1.1.0'
+main: rolano.snowroller.SnowRoller
+api-version: '26.2'
+author: rolano
+description: Roll, carry and throw growing snowballs.
+commands:
+  snowball:
+    aliases: [snowroller]
+    description: Reload Snowball settings from disk.
+    usage: /snowball reload
+    permission: snowroller.reload
+permissions:
+  snowroller.use:
+    default: true
+  snowroller.reload:
+    default: op
