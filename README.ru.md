@@ -5,7 +5,7 @@
 
 <img align="right" src="src/main/resources/icon.png" width="64" alt="Иконка Snowball">
 
-Автор: **rolano (_OLINT_)** · [English README](README.md) · [История версий](CHANGELOG.md)
+Автор: **rolano (_OLINT_)** · [English README](README.md)
 
 При обновлении с SnowRoller остановите сервер, уберите старый JAR из `plugins/` и положите новый. Не удаляйте папку `plugins/SnowRoller/`: при первом запуске Snowball скопирует оттуда настройки, если нового файла ещё нет. Старый файл останется на месте.
 

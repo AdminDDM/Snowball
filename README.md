@@ -4,7 +4,7 @@
 
 Snowball turns Minecraft snowball fights into something you can build with. Roll snow into larger cubes, carry and throw them, or stack and decorate them to make snowmen.
 
-[Русский README](README.ru.md) · [Changelog](CHANGELOG.md)
+[Русский README](README.ru.md)
 
 ## Installation and compatibility
 
