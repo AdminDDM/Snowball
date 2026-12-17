@@ -29,6 +29,16 @@ Put the JAR in the server's `plugins/` folder and start Paper. Snowball is serve
 
 Successful right-click actions also play the vanilla hand swing. Punches and non-snowball projectiles can shatter resting cubes; a snowball that hits a resting cube breaks without destroying it. Large cubes can leave a patch of snow that's deepest at the center. Thrown cubes shatter in water, lava, and bubble columns, and are removed below the world's lower bound.
 
+## Gameplay previews
+
+| Snowball fights | Rolling a snowball |
+| --- | --- |
+| ![Small snowballs knock back another player on hit.](docs/media/throwingsnowballs.gif) | ![Place a snowball on a snow layer and push it to gather more snow.](docs/media/bigsnowball.gif) |
+
+| Throwing a large snowball | Decorating a snowman |
+| --- | --- |
+| ![Pick up a large snowball and throw it to knock back and slow your target.](docs/media/throwingbigsnowball.gif) | ![Decorate stacked snowballs with carrots, sticks, and blackstone.](docs/media/snowmanbuild.gif) |
+
 ## Server settings
 
 Paper creates `plugins/Snowball/config.yml` on first launch. See the [default config](src/main/resources/config.yml) for switches, growth, stack and decoration limits, damage, knockback, duration, and snow coverage. The default stack limit is three cubes.
