@@ -1,0 +1,1 @@
+{"schemaVersion":1,"id":"snowball_qa","version":"1","name":"Snowball test fixture","environment":"*","entrypoints":{"main":["qa.SnowballQA"]},"depends":{"snowball":"*"}}

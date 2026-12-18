@@ -1,13 +1,17 @@
-# Snowball 1.1.0
-
-Серверный плагин для **Minecraft Java 26.2 / Paper, Java 25**.
-Клиентский мод и ресурспак не нужны. Скачайте [JAR для Paper 26.2](dist/Snowball-1.1.0-Paper-26.2.jar), положите его в `plugins/` и запустите сервер.
+# Snowball
 
 <img align="right" src="src/main/resources/icon.png" width="64" alt="Иконка Snowball">
 
-Автор: **rolano (_OLINT_)** · [English README](README.md)
+**Minecraft Java 26.2 / Java 25.** Автор: **rolano (_OLINT_)** · [English README](README.md)
 
-При обновлении с SnowRoller остановите сервер, уберите старый JAR из `plugins/` и положите новый. Не удаляйте папку `plugins/SnowRoller/`: при первом запуске Snowball скопирует оттуда настройки, если нового файла ещё нет. Старый файл останется на месте.
+| Платформа | Куда установить | Скачать |
+| --- | --- | --- |
+| Paper | В `plugins/` сервера | [Paper 1.1.0](dist/Snowball-1.1.0-Paper-26.2.jar) |
+| Fabric | В `mods/` клиента для одиночки или сервера для мультиплеера | [Fabric 1.1.0-fabric.1](dist/Snowball-1.1.0-Fabric-26.2.jar) |
+
+Для Fabric положите [Fabric API для 26.2](https://modrinth.com/mod/fabric-api/version/cSTVVyPF) в ту же папку `mods/`. На Fabric-сервер с модом можно заходить с обычного клиента 26.2. [Установка и настройки Fabric](fabric/README.ru.md) · [Результаты тестов Fabric](fabric/QA/BUILD-VERIFIED.md) · [Контрольные суммы](dist/SHA256SUMS.txt).
+
+На Paper клиентский мод и ресурспак не нужны. При обновлении с SnowRoller остановите сервер, уберите старый JAR из `plugins/` и положите новый. Не удаляйте папку `plugins/SnowRoller/`: при первом запуске Snowball скопирует оттуда настройки, если нового файла ещё нет. Старый файл останется на месте.
 
 ## Как играть
 
@@ -29,7 +33,7 @@
 
 Для кома настройка `throw.damage` задаёт сырой урон (0 отключает), `throw.knockback-horizontal` и `throw.knockback-up` задают базовое отбрасывание, а `throw.max-knockback-multiplier` определяет, насколько оно растёт с размером. Старый конфиг работает: новые ключи используют значения по умолчанию, если их не добавить вручную.
 
-В `plugins/Snowball/config.yml` настраиваются оба режима, миры, рост, порог широкого сбора, лимиты, отбрасывание, скорость, замедление, звук и частицы. `/snowball reload` (старый вариант `/snowroller reload` тоже работает) перечитывает настройки и убирает существующие комья; доступ к команде по умолчанию только у операторов. Комья также не сохраняются после выключения или выгрузки чанка.
+Для Paper в `plugins/Snowball/config.yml` настраиваются оба режима, миры, рост, порог широкого сбора, лимиты, отбрасывание, скорость, замедление, звук и частицы. `/snowball reload` (старый вариант `/snowroller reload` тоже работает) перечитывает настройки и убирает существующие комья; доступ к команде по умолчанию только у операторов. Комья также не сохраняются после выключения или выгрузки чанка.
 
 Сбор снежных слоёв пропускается, если другой плагин отменил Bukkit-событие разрушения блока. По умолчанию попадания в игроков учитывают настройку PvP мира. Это не заменяет проверку совместимости с конкретной региональной защитой: для полного отключения воздействия на игроков задайте `throw.affect-players: false`.
 
@@ -53,4 +57,6 @@
 
 ## Сборка
 
-Нужны JDK 25 и сервер Paper 26.2 после первого запуска: для нативных попаданий используется его реализация хитбокса. Собрать можно через `gradle -PpaperDir=/path/to/paper build` или без Gradle: `JAVA_HOME=/path/to/jdk25 PAPER_DIR=/path/to/paper JAVAC_EXTRA_CP=/path/to/jetbrains-annotations.jar bash compile-local.sh`.
+Исходники Fabric лежат в отдельном проекте [`fabric/`](fabric/README.md#build). Для сборки Paper нужны JDK 25 и сервер Paper 26.2 после первого запуска: для нативных попаданий используется его реализация хитбокса. Собрать можно через `gradle -PpaperDir=/path/to/paper build` или без Gradle: `JAVA_HOME=/path/to/jdk25 PAPER_DIR=/path/to/paper JAVAC_EXTRA_CP=/path/to/jetbrains-annotations.jar bash compile-local.sh`.
+
+[Лицензия Paper](LICENSE) · [Лицензия Fabric](fabric/LICENSE).

@@ -1,4 +1,4 @@
-<img align="right" src="src/main/resources/icon.png" width="64" alt="Snowball plugin icon">
+<img align="right" src="src/main/resources/icon.png" width="64" alt="Snowball icon">
 
 # Snowball
 
@@ -8,13 +8,18 @@ Snowball turns Minecraft snowball fights into something you can build with. Roll
 
 ## Installation and compatibility
 
-| Minecraft Java Edition | Java | Tested Paper build | Download |
-| --- | --- | --- | --- |
-| 26.2 | 25 | 135 | [Snowball 1.1.0](dist/Snowball-1.1.0-Paper-26.2.jar) |
+Both builds target **Minecraft Java 26.2** and require **Java 25**. Install only the build for your platform.
 
-Put the JAR in the server's `plugins/` folder and start Paper. Snowball is server-side: players don't need a client mod or resource pack. [SHA-256 checksum](dist/SHA256SUMS.txt).
+| Platform | Where to install | Download |
+| --- | --- | --- |
+| Paper (tested on build 135) | Server `plugins/` folder | [Paper 1.1.0](dist/Snowball-1.1.0-Paper-26.2.jar) |
+| Fabric | Client `mods/` for singleplayer, or server `mods/` for multiplayer | [Fabric 1.1.0-fabric.1](dist/Snowball-1.1.0-Fabric-26.2.jar) |
 
-**Upgrading from SnowRoller?** Stop the server and replace the old JAR. Keep `plugins/SnowRoller/`: Snowball copies its settings on first start if `plugins/Snowball/config.yml` doesn't already exist, without changing the original file.
+- **Paper:** no client mod or resource pack is required.
+- **Fabric:** install [Fabric API for 26.2](https://modrinth.com/mod/fabric-api/version/cSTVVyPF) in the same `mods/` folder. A Fabric server with Snowball accepts vanilla 26.2 clients. A client-only installation adds the mechanics to singleplayer, not to servers without Snowball. See the [Fabric guide](fabric/README.md) and [test results](fabric/QA/BUILD-VERIFIED.md).
+- [SHA-256 checksums](dist/SHA256SUMS.txt)
+
+**Upgrading the Paper plugin from SnowRoller?** Stop the server and replace the old JAR. Keep `plugins/SnowRoller/`: Snowball copies its settings on first start if `plugins/Snowball/config.yml` doesn't already exist, without changing the original file.
 
 ## How to play
 
@@ -39,7 +44,9 @@ Successful right-click actions also play the vanilla hand swing. Punches and non
 | --- | --- |
 | ![Pick up a large snowball and throw it to knock back and slow your target.](docs/media/throwingbigsnowball.gif) | ![Decorate stacked snowballs with carrots, sticks, and blackstone.](docs/media/snowmanbuild.gif) |
 
-## Server settings
+## Paper server settings
+
+For Fabric, see [its configuration guide](fabric/README.md#configure).
 
 Paper creates `plugins/Snowball/config.yml` on first launch. See the [default config](src/main/resources/config.yml) for switches, growth, stack and decoration limits, damage, knockback, duration, and snow coverage. The default stack limit is three cubes.
 
@@ -50,6 +57,8 @@ Paper creates `plugins/Snowball/config.yml` on first launch. See the [default co
 
 ## Build from source
 
+Fabric is a separate Gradle project in [`fabric/`](fabric/README.md#build). The instructions below are for Paper.
+
 Use JDK 25 and a bootstrapped Paper 26.2 build 135 directory. The plugin uses Paper's native collision code for projectiles.
 
 ```sh
@@ -58,4 +67,4 @@ gradle -PpaperDir=/path/to/paper build
 
 See [the verification notes](QA/TESTED-1.1.0.md) and [the local build script](compile-local.sh).
 
-By **rolano (_OLINT_)**. [All Rights Reserved](LICENSE).
+By **rolano (_OLINT_)**. [Paper license](LICENSE) · [Fabric license](fabric/LICENSE).

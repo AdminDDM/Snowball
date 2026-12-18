@@ -1,0 +1,104 @@
+# Snowball
+# Author: rolano (_OLINT_)
+# Repository: https://github.com/AdminDDM/Snowball
+
+enabled: true
+# Empty = all dimensions. Example: [minecraft:overworld]
+worlds: []
+
+normal:
+  enabled: true
+  size: 0.26
+  knockback-horizontal: 0.69
+  knockback-up: 0.20
+
+rolling:
+  enabled: true
+  break-on-hit: true
+  break-on-projectile: true
+  # The snowball in your hand is consumed in survival/adventure.
+  consume-item: true
+  initial-size: 0.38
+  max-size: 2.40
+  growth-per-layer: 0.055
+  consume-snow-layers: true
+  layers-per-block: 1
+  # At and above this diameter, sample both sides of the rolling path.
+  wide-at-size: 1.08
+  # Proximity body push, not player damage.
+  push-extra-range: 0.06
+  push-speed: 0.14
+  player-nudge: 0.07
+  max-active-per-world: 80
+  despawn-seconds: 300
+
+carry:
+  put-down: true
+  # Extra gap between the top of the player and the bottom of the ball.
+  height: 0.24
+
+stacking:
+  enabled: true
+  # Number of cubes in a tower, including the base (2 to 8).
+  max-height: 3
+
+decorations:
+  enabled: true
+  max-per-ball: 12
+  # Server-wide budget of decoration display entities. One per carrot, stick or pebble.
+  max-displays: 192
+
+throw:
+  # Shatter a thrown large snowball on contact with water or lava.
+  break-on-liquid: true
+  speed: 1.12
+  gravity: 0.057
+  lifetime-seconds: 12
+  slowness-seconds: 3
+  # Potion levels are one-based: 1 is Slowness I.
+  min-slowness-level: 1
+  max-slowness-level: 5
+  # Damage in health points: 1 = half a heart; 0 disables damage.
+  damage: 1.0
+  # Base impulse at initial size. At max size, horizontal is multiplied
+  # by this factor and vertical by its square root. Set both impulses to 0 to disable knockback.
+  knockback-horizontal: 0.34
+  knockback-up: 0.12
+  max-knockback-multiplier: 3.2
+  # If false, impacts on players still display effects, but cannot damage, move or slow them.
+  affect-players: true
+  affect-mobs: true
+  respect-world-pvp: true
+
+effects:
+  particles: true
+  base-count: 26
+  extra-count-per-block: 28
+  sounds: true
+  sound-volume: 0.78
+
+
+# Leave snow layers around the impact of a carried-and-thrown large snowball.
+snow-cover:
+  enabled: true
+  min-size: 0.90
+  radius: 2.0
+  # Rim thickness, then the peak at the impact point.
+  layers: 1
+  center-layers: 3
+  thicken-existing: true
+
+# Global caps keep the mod's work bounded. Vanilla snowball throws still
+# work if the quota for enhanced visuals is full.
+performance:
+  active-balls: 80
+  active-balls-per-player: 3
+  normal-visuals: 96
+  normal-visuals-per-player: 5
+  active-throws: 24
+  create-interval-ticks: 8
+  gather-columns-per-tick: 24
+  cover-queue: 32
+  cover-columns-per-tick: 24
+  particle-count-per-tick: 420
+  sounds-per-tick: 24

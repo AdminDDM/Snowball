@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "snowball",
+  "version": "1.1.0-fabric.1",
+  "name": "Snowball",
+  "description": "Roll and throw big snowballs, stack snowmen, and decorate them in singleplayer or on a Fabric server.",
+  "authors": ["rolano"],
+  "contact": {"sources": "https://github.com/AdminDDM/Snowball"},
+  "license": "All Rights Reserved",
+  "icon": "icon.png",
+  "environment": "*",
+  "entrypoints": {"main": ["rolano.snowball.SnowballMod"]},
+  "mixins": ["snowball.mixins.json"],
+  "depends": {"fabricloader": ">=0.19.3", "minecraft": "26.2", "java": ">=25", "fabric-api": "*"}
+}

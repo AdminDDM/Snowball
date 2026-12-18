@@ -1,0 +1,29 @@
+PASS dedicated Fabric server with unmodded client
+PASS vanilla snowball gained a cube display
+PASS original sprite hidden with vanilla air model
+PASS native hand swing visible to server
+PASS RMB creation spends exactly one snowball
+PASS diagonal rolling
+PASS rolling collects snow layers and grows
+PASS precise carrot decoration consumes one item
+PASS stick decoration
+PASS blackstone decoration
+PASS pickup keeps all decorations
+PASS carried above head
+PASS RMB puts down same decorated cube
+PASS second cube
+PASS two cubes stack
+PASS third cube
+PASS three cubes form a snowman
+PASS punching supporting cube clears stack
+PASS recreated after cleanup
+PASS pickup before flight
+PASS air left click launches cube
+PASS large throw damages and slows a mob
+PASS small snowball visuals expire
+PASS reload clears temporary entities
+PASS target cube for projectile check
+PASS small snowball shatters without breaking grounded cube
+PASS arrow shatters grounded cube
+PASS default configuration generated
+ALL PASS dedicated
