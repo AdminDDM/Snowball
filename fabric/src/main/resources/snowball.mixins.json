@@ -3,6 +3,6 @@
   "minVersion": "0.8",
   "package": "rolano.snowball.mixin",
   "compatibilityLevel": "JAVA_25",
-  "mixins": ["DisplayAccess","BlockDisplayAccess","ItemDisplayAccess","InteractionAccess","SwingMixin","ProjectileMixin"],
+  "mixins": ["DisplayAccess","BlockDisplayAccess","ItemDisplayAccess","InteractionAccess","SwingMixin","ProjectileMixin","SnowballImpactMixin"],
   "injectors": {"defaultRequire": 1}
 }

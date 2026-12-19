@@ -112,6 +112,11 @@ public final class SnowballMod implements ModInitializer {
         if(e!=null && hand==InteractionHand.MAIN_HAND && e.held.containsKey(p.getUUID())
             && e.clock-e.lastUse.getOrDefault(p.getUUID(),e.clock-100)>2) e.launch(p);
     }
+    public static boolean hasSmallVisual(Snowball snowball) {
+        if(!(snowball.level() instanceof ServerLevel world)) return false;
+        var e=get(world);
+        return e!=null && e.small.containsKey(snowball.getUUID());
+    }
     public static boolean projectileHit(Projectile projectile,HitResult hit) {
         if(!(projectile.level() instanceof ServerLevel world)) return false;
         var e=get(world); if(e==null)return false;

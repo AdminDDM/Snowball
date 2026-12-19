@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "snowball",
-  "version": "1.1.0-fabric.1",
+  "version": "1.1.0-fabric.2",
   "name": "Snowball",
   "description": "Roll and throw big snowballs, stack snowmen, and decorate them in singleplayer or on a Fabric server.",
   "authors": ["rolano"],
