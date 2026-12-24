@@ -17,7 +17,7 @@ final class Guardrails {
                 n(c,"particle-count-per-tick",420,0,960),n(c,"sounds-per-tick",24,0,64));
         }
         private static int n(FileConfiguration c,String path,int fallback,int low,int high) {
-            return Math.clamp(c.getInt("performance."+path,fallback),low,high);
+            return Compat.clamp(c.getInt("performance."+path,fallback),low,high);
         }
     }
     static final class Counts {
@@ -39,7 +39,7 @@ final class Guardrails {
     private int particles,sounds,gathers;
     void refill(Caps caps) { particles=caps.particles; sounds=caps.sounds; gathers=caps.gatherColumns; }
     int particles(int requested) {
-        int granted=Math.clamp(requested,0,particles);
+        int granted=Compat.clamp(requested,0,particles);
         particles-=granted;
         return granted;
     }

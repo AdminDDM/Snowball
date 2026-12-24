@@ -8,14 +8,18 @@ Snowball turns Minecraft snowball fights into something you can build with. Roll
 
 ## Installation and compatibility
 
-Both builds target **Minecraft Java 26.2** and require **Java 25**. Install only the build for your platform.
+**Paper 1.1.1** is one universal JAR tested across 20 Minecraft Java releases. Fabric remains available separately for **26.2**. Install only the build for your platform.
 
 | Platform | Where to install | Download |
 | --- | --- | --- |
-| Paper (tested on build 135) | Server `plugins/` folder | [Paper 1.1.0](dist/Snowball-1.1.0-Paper-26.2.jar) |
+| Paper | Server `plugins/` folder | [Paper 1.1.1 Universal](dist/Snowball-1.1.1-Paper-Universal.jar) |
 | Fabric | Client `mods/` for singleplayer, or server `mods/` for multiplayer | [Fabric 1.1.0-fabric.1](dist/Snowball-1.1.0-Fabric-26.2.jar) |
 
-- **Paper:** no client mod or resource pack is required.
+- **Paper:** no client mod or resource pack is required. Supported and tested versions:
+  - **Java 17:** 1.20.1.
+  - **Java 21:** 1.20.5, 1.20.6, 1.21, 1.21.1, 1.21.3, 1.21.4, 1.21.5, 1.21.6, 1.21.7, 1.21.8, 1.21.9, 1.21.10, 1.21.11.
+  - **Java 25:** 26.1.1, 26.1.2, 26.2, 26.3, 26.4, 26.4.1.
+  - Paper did not publish a 26.1 server build. Some available Paper builds are alpha/beta; see [the version-by-version QA results](QA/TESTED-1.1.1.md). Versions not listed are not verified; do not assume the interval is continuous. The older 26.2-only [Paper 1.1.0](dist/Snowball-1.1.0-Paper-26.2.jar) is retained.
 - **Fabric:** install [Fabric API for 26.2](https://modrinth.com/mod/fabric-api/version/cSTVVyPF) in the same `mods/` folder. A Fabric server with Snowball accepts vanilla 26.2 clients. A client-only installation adds the mechanics to singleplayer, not to servers without Snowball. See the [Fabric guide](fabric/README.md) and [test results](fabric/QA/BUILD-VERIFIED.md).
 - [SHA-256 checksums](dist/SHA256SUMS.txt)
 
@@ -59,12 +63,12 @@ Paper creates `plugins/Snowball/config.yml` on first launch. See the [default co
 
 Fabric is a separate Gradle project in [`fabric/`](fabric/README.md#build). The instructions below are for Paper.
 
-Use JDK 25 and a bootstrapped Paper 26.2 build 135 directory. The plugin uses Paper's native collision code for projectiles.
+Use JDK 25 and bootstrapped Paper 1.20.1 build 196 and Paper 1.21.1 build 133 directories. The common classes target Java 17; separate native bridges preserve Paper projectile collision and fluid ray tracing across the runtime mapping change.
 
 ```sh
-gradle -PpaperDir=/path/to/paper build
+gradle -PpaperLegacyDir=/path/to/paper-1.20.1 -PpaperModernDir=/path/to/paper-1.21.1 build
 ```
 
-See [the verification notes](QA/TESTED-1.1.0.md) and [the local build script](compile-local.sh).
+See [the verification notes](QA/TESTED-1.1.1.md) and [the local build script](compile-local.sh).
 
 By **rolano (_OLINT_)**. [Paper license](LICENSE) · [Fabric license](fabric/LICENSE).

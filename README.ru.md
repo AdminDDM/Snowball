@@ -2,12 +2,19 @@
 
 <img align="right" src="src/main/resources/icon.png" width="64" alt="Иконка Snowball">
 
-**Minecraft Java 26.2 / Java 25.** Автор: **rolano (_OLINT_)** · [English README](README.md)
+**Paper 1.1.1: один JAR для 20 версий Minecraft Java. Fabric: 26.2 / Java 25.** Автор: **rolano (_OLINT_)** · [English README](README.md)
 
 | Платформа | Куда установить | Скачать |
 | --- | --- | --- |
-| Paper | В `plugins/` сервера | [Paper 1.1.0](dist/Snowball-1.1.0-Paper-26.2.jar) |
+| Paper | В `plugins/` сервера | [Paper 1.1.1 Universal](dist/Snowball-1.1.1-Paper-Universal.jar) |
 | Fabric | В `mods/` клиента для одиночки или сервера для мультиплеера | [Fabric 1.1.0-fabric.1](dist/Snowball-1.1.0-Fabric-26.2.jar) |
+
+**Проверенные версии Paper:**
+- Java 17: 1.20.1.
+- Java 21: 1.20.5, 1.20.6, 1.21, 1.21.1, 1.21.3, 1.21.4, 1.21.5, 1.21.6, 1.21.7, 1.21.8, 1.21.9, 1.21.10, 1.21.11.
+- Java 25: 26.1.1, 26.1.2, 26.2, 26.3, 26.4, 26.4.1.
+
+Paper не выпустил серверную сборку 26.1. Для некоторых версий Paper доступны только экспериментальные сборки. [Точные сборки и проверка механик](QA/TESTED-1.1.1.md). Неуказанные версии не проверялись. Старая [сборка 1.1.0 для Paper 26.2](dist/Snowball-1.1.0-Paper-26.2.jar) сохранена.
 
 Для Fabric положите [Fabric API для 26.2](https://modrinth.com/mod/fabric-api/version/cSTVVyPF) в ту же папку `mods/`. На Fabric-сервер с модом можно заходить с обычного клиента 26.2. [Установка и настройки Fabric](fabric/README.ru.md) · [Результаты тестов Fabric](fabric/QA/BUILD-VERIFIED.md) · [Контрольные суммы](dist/SHA256SUMS.txt).
 
@@ -57,6 +64,6 @@
 
 ## Сборка
 
-Исходники Fabric лежат в отдельном проекте [`fabric/`](fabric/README.md#build). Для сборки Paper нужны JDK 25 и сервер Paper 26.2 после первого запуска: для нативных попаданий используется его реализация хитбокса. Собрать можно через `gradle -PpaperDir=/path/to/paper build` или без Gradle: `JAVA_HOME=/path/to/jdk25 PAPER_DIR=/path/to/paper JAVAC_EXTRA_CP=/path/to/jetbrains-annotations.jar bash compile-local.sh`.
+Исходники Fabric лежат в отдельном проекте [`fabric/`](fabric/README.md#build). Для сборки универсального Paper JAR нужны JDK 25 и серверы Paper 1.20.1 и 1.21.1 после первого запуска. Общий код компилируется с целевой Java 17, а нативные адаптеры сохраняют столкновения снарядов и проверку жидкости. Собрать можно через `gradle -PpaperLegacyDir=/path/to/paper-1.20.1 -PpaperModernDir=/path/to/paper-1.21.1 build` или без Gradle: `JAVA_HOME=/path/to/jdk25 PAPER_LEGACY_DIR=/path/to/paper-1.20.1 PAPER_MODERN_DIR=/path/to/paper-1.21.1 bash compile-local.sh`.
 
 [Лицензия Paper](LICENSE) · [Лицензия Fabric](fabric/LICENSE).

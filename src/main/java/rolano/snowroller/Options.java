@@ -47,13 +47,13 @@ record Options(boolean enabled, Set<String> worlds, boolean normal, double norma
     }
     double knockMultiplier(double diameter) { return 1+(maxKnockMultiplier-1)*progress(diameter); }
     private double progress(double diameter) {
-        return Math.clamp((diameter-start)/Math.max(.001,max-start),0,1);
+        return Compat.clamp((diameter-start)/Math.max(.001,max-start),0,1);
     }
     private static double d(FileConfiguration c,String path,double f,double low,double high) {
         double v=c.getDouble(path,f);
-        return Math.clamp(Double.isFinite(v)?v:f,low,high);
+        return Compat.clamp(Double.isFinite(v)?v:f,low,high);
     }
     private static int i(FileConfiguration c,String path,int f,int low,int high) {
-        return Math.clamp(c.getInt(path,f),low,high);
+        return Compat.clamp(c.getInt(path,f),low,high);
     }
 }

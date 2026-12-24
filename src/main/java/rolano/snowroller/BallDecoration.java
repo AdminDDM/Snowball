@@ -63,7 +63,7 @@ final class BallDecoration {
         }
         vertical.normalize();
         // Keep enough outward component for a visible tip even at vertical view angles.
-        float a=(float)Math.toRadians(-Math.clamp(pitch,-65f,65f));
+        float a=(float)Math.toRadians(-Compat.clamp(pitch,-65f,65f));
         float cos=(float)Math.cos(a), sin=(float)Math.sin(a);
         Vector3f tip=new Vector3f(normal).mul(cos).fma(sin,vertical);
         Vector3f across=new Vector3f(vertical).mul(cos).fma(-sin,normal);
@@ -79,15 +79,15 @@ final class BallDecoration {
         Vector3f local=new Vector3f(anchor).mul(s);
         Vector3f scale;
         if(kind!=Kind.BLACKSTONE) {
-            float itemSize=kind==Kind.CARROT?Math.clamp(s*.49f,.13f,.61f):Math.clamp(s*.72f,.17f,.91f);
+            float itemSize=kind==Kind.CARROT?Compat.clamp(s*.49f,.13f,.61f):Compat.clamp(s*.72f,.17f,.91f);
             float extent=s*.5f-.003f;
             local.set(
-                Math.clamp(local.x,-extent-minimum.x*itemSize,extent-maximum.x*itemSize),
-                Math.clamp(local.y,-extent-minimum.y*itemSize,extent-maximum.y*itemSize),
-                Math.clamp(local.z,-extent-minimum.z*itemSize,extent-maximum.z*itemSize));
+                Compat.clamp(local.x,-extent-minimum.x*itemSize,extent-maximum.x*itemSize),
+                Compat.clamp(local.y,-extent-minimum.y*itemSize,extent-maximum.y*itemSize),
+                Compat.clamp(local.z,-extent-minimum.z*itemSize,extent-maximum.z*itemSize));
             scale=new Vector3f(itemSize);
         } else {
-            float width=Math.clamp(s*.078f,.032f,.13f);
+            float width=Compat.clamp(s*.078f,.032f,.13f);
             local.add(tangent.transform(new Vector3f(-width*.5f,-width*.5f,-width*.30f)));
             scale=new Vector3f(width,width,width*.66f);
         }

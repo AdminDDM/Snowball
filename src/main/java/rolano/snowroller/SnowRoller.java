@@ -9,8 +9,6 @@ import org.bukkit.block.BlockState;
 import org.bukkit.block.data.type.Snow;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
-import org.bukkit.damage.DamageSource;
-import org.bukkit.damage.DamageType;
 import org.bukkit.entity.*;
 import org.bukkit.event.*;
 import org.bukkit.event.block.Action;
@@ -22,7 +20,6 @@ import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.potion.PotionEffect;
-import org.bukkit.potion.PotionEffectType;
 import org.bukkit.util.BoundingBox;
 import org.bukkit.util.RayTraceResult;
 import org.bukkit.util.Transformation;
@@ -97,6 +94,7 @@ public final class SnowRoller extends JavaPlugin implements Listener {
     private final ArrayDeque<Cover> covering=new ArrayDeque<>();
     private Guardrails.Caps caps;
     private Options o;
+    private Platform platform;
     private int flights, configEpoch;
     private LivingEntity damageTarget;
     private UUID damageActor;
@@ -113,10 +111,16 @@ public final class SnowRoller extends JavaPlugin implements Listener {
         } catch (IOException e) {
             throw new IllegalStateException("Could not import the old SnowRoller config; it was not overwritten.", e);
         }
+        platform=Platform.load();
         saveDefaultConfig();
         o=Options.load(getConfig());
         caps=Guardrails.Caps.read(getConfig()); guard.refill(caps);
         Bukkit.getPluginManager().registerEvents(this,this);
+        // Paper versions before the shared HandlerList change dispatch precise
+        // interaction packets through a separate list. Register exactly once.
+        if(PlayerInteractAtEntityEvent.getHandlerList()!=PlayerInteractEntityEvent.getHandlerList())
+            Bukkit.getPluginManager().registerEvent(PlayerInteractAtEntityEvent.class,this,
+                EventPriority.HIGHEST,(listener,event)->pickup((PlayerInteractAtEntityEvent)event),this,true);
         Bukkit.getScheduler().runTaskTimer(this,this::tick,1L,1L);
     }
     @Override public void onDisable() { clear(); }
@@ -201,7 +205,7 @@ public final class SnowRoller extends JavaPlugin implements Listener {
         Ball carrying=held.get(p.getUniqueId());
         ItemStack item=p.getInventory().getItemInMainHand();
         BallDecoration.Kind kind=decorationKind(item.getType());
-        // Both event classes share the same Paper HandlerList. Route precise clicks
+        // New Paper versions share the same HandlerList. Route precise clicks
         // before generic pickup cancels them, independent of registration order.
         if(o.decorate() && kind!=null && carrying==null) {
             if(e instanceof PlayerInteractAtEntityEvent at && e.getHand()==EquipmentSlot.HAND) {
@@ -468,9 +472,9 @@ public final class SnowRoller extends JavaPlugin implements Listener {
             setupDisplay(d);
         });
     }
-    private static void setupDisplay(Display d) {
+    private void setupDisplay(Display d) {
         d.setPersistent(false);
-        d.setTeleportDuration(1);
+        platform.setupDisplay(d);
         d.setInterpolationDuration(1);
         d.setViewRange(1.0f);
         d.setDisplayWidth(5);
@@ -479,7 +483,7 @@ public final class SnowRoller extends JavaPlugin implements Listener {
     private Ball spawn(Location pos,UUID actor) {
         BlockDisplay model=display(pos);
         try {
-            Interaction hit=ProjectileCollider.spawn(pos,(float)o.start());
+            Interaction hit=platform.spawnCollider(pos,(float)o.start());
             if(hit==null) { model.remove(); return null; }
             Ball b=new Ball(pos,o.start(),model,hit,actor);
             shape(model,b.size,b.rotation,false);
@@ -708,7 +712,7 @@ public final class SnowRoller extends JavaPlugin implements Listener {
                 if(dist<obstacle) { obstacle=dist; hitLiquid=false; stop=from.clone().add(dir.clone().multiply(dist)); }
             }
             if(o.breakOnLiquid()) {
-                double dist=LiquidRay.distance(start,rayEnd);
+                double dist=platform.liquidDistance(start,rayEnd);
                 if(dist<=length && dist<obstacle) {
                     obstacle=dist; hitLiquid=true; stop=from.clone().add(dir.clone().multiply(dist));
                 }
@@ -749,7 +753,7 @@ public final class SnowRoller extends JavaPlugin implements Listener {
                 if(!target.isDead() && !damageDenied) {
                     // Keep the plugin impulse independent of the vanilla impulse from damage.
                     if(o.damage()>0 && !target.getVelocity().equals(beforeDamage)) target.setVelocity(beforeDamage);
-                    target.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS,o.slow(),o.level(b.size)-1));
+                    target.addPotionEffect(new PotionEffect(Compat.SLOWNESS,o.slow(),o.level(b.size)-1));
                     double multiplier=o.knockMultiplier(b.size);
                     knock(target,b.velocity,o.bigKnock()*multiplier,o.bigLift()*Math.sqrt(multiplier));
                 }
@@ -813,10 +817,7 @@ public final class SnowRoller extends JavaPlugin implements Listener {
         return true;
     }
     private boolean impactAllowed(Player actor,Entity target,Entity direct) {
-        DamageSource source=DamageSource.builder(DamageType.THROWN)
-            .withCausingEntity(actor).withDirectEntity(direct).build();
-        EntityDamageByEntityEvent query=new EntityDamageByEntityEvent(direct instanceof Projectile?direct:actor,target,
-            EntityDamageEvent.DamageCause.PROJECTILE,source,0);
+        EntityDamageByEntityEvent query=platform.probe(actor,target,direct);
         EntityDamageByEntityEvent prior=permissionProbe;
         permissionProbe=query;
         try { Bukkit.getPluginManager().callEvent(query); }
@@ -844,7 +845,7 @@ public final class SnowRoller extends JavaPlugin implements Listener {
             World world=loc.getWorld(); double spread=.12+size*.23;
             int flakes=guard.particles(amount),blocks=guard.particles(amount/2),cloud=size>.8?guard.particles(amount/4):0;
             if(flakes>0) world.spawnParticle(Particle.SNOWFLAKE,loc,flakes,spread,spread*.72,spread,.11+size*.055);
-            if(blocks>0) world.spawnParticle(Particle.BLOCK,loc,blocks,spread,spread*.55,spread,.10+size*.04,Material.SNOW_BLOCK.createBlockData());
+            if(blocks>0) world.spawnParticle(Compat.BLOCK_PARTICLE,loc,blocks,spread,spread*.55,spread,.10+size*.04,Material.SNOW_BLOCK.createBlockData());
             if(cloud>0) world.spawnParticle(Particle.CLOUD,loc,cloud,spread,spread*.48,spread,.09);
         }
         sound(loc,Sound.BLOCK_SNOW_BREAK,(float)Math.max(.52,1.27-size*.21));

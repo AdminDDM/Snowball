@@ -1,0 +1,11 @@
+# Universal Paper QA fixtures
+
+These are test-only fixtures; none are included in the release plugin. They use real Paper servers with offline-mode loopback clients, and invoke the plugin through its actual registered Bukkit events. Native snowballs and arrows are launched by real connected test players. The graphical fixture uses an unmodified official Minecraft client as a spectator while the server constructs the actual models.
+
+- `matrix/SnowQA.java`: 45 checks covering the normal gameplay path, including real native collisions, fluid shapes and cleanup.
+- `policy/SnowQA.java`: the same path plus five protection/PvP/actual-liquid-impact checks.
+- `visual/VisualQA.java`: visual scene through player events; sizes are fixture-controlled to show three distinct blocks. The slow ordinary projectile and slow throw are camera aids, not changes to release defaults.
+- `modern-client.py`: minimal offline loopback client for 1.20.5+; packet IDs are read from each actual Paper server JAR using `javap`, not guessed.
+- `old-client.js`: Minecraft 1.20.1 test clients, requires `minecraft-protocol@1.66.2`.
+
+The runner scripts document the exact test entry points. [tested-builds.json](tested-builds.json) records the official download URLs, exact Paper build numbers, checksums and wire protocol versions. They expect a QA directory (outside the repository is fine) containing `paper/<version>/paper.jar` bootstrapped with the original official Mojang server, `jdk17` / `jdk25`, a Java 21 system runtime, `fixture/SnowballQA.jar` and `fixture/SnowballVisualQA.jar`, `netqa/old-client.js` with its npm dependencies, the compiled universal release JAR, and the client script at its root. Compile fixtures with the Paper 1.20.1 Bukkit API as classpath, targeting Java 17; use plugin descriptors with main `qa.SnowQA` or `qa.VisualQA`, name SnowballQA or SnowballVisualQA, api-version 1.20 and depend [Snowball]. Use `QA_FIXTURE` to select the expanded policy JAR. The visual runner also expects official client JARs/libraries/assets, an Xorg dummy display configuration, and Mesa's software Vulkan ICD for versions using Vulkan. Test servers bind loopback only; offline-mode is for this isolated harness, not a production recommendation.
